@@ -14,6 +14,10 @@ const links = [
         href: '/#pricing',
     },
     {
+        title: 'Blog',
+        href: '/blog',
+    },
+    {
         // No privacy page exists yet, so this points at contact until there is one.
         title: 'Privacy',
         href: '/contact',
