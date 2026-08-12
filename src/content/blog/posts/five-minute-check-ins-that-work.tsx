@@ -16,6 +16,9 @@ const meta: BlogPostMeta = {
     "Elementary school students sitting on a classroom carpet raising their hands during a lesson.",
 }
 
+// This file intentionally pairs a component with post metadata in one
+// default-exported object, so it does not qualify for React Fast Refresh.
+// eslint-disable-next-line react-refresh/only-export-components
 function Content() {
   return (
     <>
