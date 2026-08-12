@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
 import type { BlogCategory } from "@/components/blog/types"
 
 const categories: (BlogCategory | "All")[] = [
@@ -21,20 +21,17 @@ export default function CategoryTabs({
       {categories.map((category) => {
         const isActive = category === active
         return (
-          <button
+          <Button
             key={category}
             role="tab"
             aria-selected={isActive}
+            variant={isActive ? "default" : "outline"}
+            size="sm"
+            className="rounded-full"
             onClick={() => onChange(category)}
-            className={cn(
-              "rounded-full border px-4 py-2 text-sm font-medium transition-colors",
-              isActive
-                ? "border-transparent bg-primary text-primary-foreground"
-                : "border-border bg-background text-muted-foreground hover:text-foreground"
-            )}
           >
             {category}
-          </button>
+          </Button>
         )
       })}
     </div>

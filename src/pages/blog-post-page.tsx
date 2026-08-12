@@ -5,14 +5,7 @@ import CallToActionTwo from "@/components/call-to-action-2"
 import RelatedPosts from "@/components/blog/related-posts"
 import { Badge } from "@/components/ui/badge"
 import { getPostBySlug, posts } from "@/content/blog/posts"
-
-function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  })
-}
+import { formatDate } from "@/lib/format-date"
 
 export default function BlogPostPage() {
   const { slug } = useParams<{ slug: string }>()
@@ -21,10 +14,11 @@ export default function BlogPostPage() {
   if (!post) {
     return (
       <div className="flex min-h-screen flex-col">
+        <title>Post not found — PatchUp Blog</title>
         <HeroHeader />
         <main className="flex-1 pt-24 lg:pt-28">
           <div className="mx-auto max-w-3xl px-6 py-24 text-center">
-            <h1 className="font-heading text-3xl font-semibold text-foreground">
+            <h1 className="font-heading text-3xl font-semibold tracking-tight text-balance text-foreground">
               Post not found
             </h1>
             <p className="mt-3 text-muted-foreground">
@@ -45,6 +39,8 @@ export default function BlogPostPage() {
 
   return (
     <div className="flex min-h-screen flex-col">
+      <title>{`${meta.title} — PatchUp`}</title>
+      <meta name="description" content={meta.excerpt} />
       <HeroHeader />
       <main className="flex-1 pt-24 lg:pt-28">
         <article className="mx-auto max-w-3xl px-6">
@@ -55,7 +51,7 @@ export default function BlogPostPage() {
               </Badge>
             ))}
           </div>
-          <h1 className="mt-4 font-heading text-3xl font-semibold text-foreground sm:text-5xl">
+          <h1 className="mt-4 font-heading text-3xl font-semibold tracking-tight text-balance text-foreground sm:text-5xl">
             {meta.title}
           </h1>
           <p className="mt-4 text-sm text-muted-foreground">

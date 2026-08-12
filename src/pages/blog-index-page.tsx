@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react"
+import { useState } from "react"
 import { HeroHeader } from "@/components/hero-section/header"
 import FooterSection from "@/components/footer"
 import CallToActionTwo from "@/components/call-to-action-2"
@@ -16,30 +16,45 @@ export default function BlogIndexPage() {
   const [category, setCategory] = useState<BlogCategory | "All">("All")
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
 
+  if (posts.length === 0) {
+    return (
+      <div className="flex min-h-screen flex-col">
+        <title>Blog — PatchUp</title>
+        <HeroHeader />
+        <main className="flex-1 pt-24 lg:pt-28">
+          <div className="mx-auto max-w-3xl px-6 py-24 text-center text-muted-foreground">
+            No posts yet — check back soon.
+          </div>
+        </main>
+        <FooterSection />
+      </div>
+    )
+  }
+
   const [hero, ...rest] = posts
-  const spotlightPosts = useMemo(
-    () =>
-      posts.filter((post) =>
-        post.meta.categories.includes("Intercultural Communication")
-      ),
-    []
+  const spotlightPosts = posts.filter((post) =>
+    post.meta.categories.includes("Intercultural Communication")
   )
 
-  const filteredFeed = useMemo(() => {
-    const feed =
-      category === "All" ? rest : getPostsByCategory(category).filter((p) => p.meta.slug !== hero.meta.slug)
-    return feed
-  }, [category, rest, hero.meta.slug])
+  const filteredFeed =
+    category === "All"
+      ? rest
+      : getPostsByCategory(category).filter((p) => p.meta.slug !== hero.meta.slug)
 
   const visiblePosts = filteredFeed.slice(0, visibleCount)
   const hasMore = visibleCount < filteredFeed.length
 
   return (
     <div className="flex min-h-screen flex-col">
+      <title>Blog — PatchUp</title>
+      <meta
+        name="description"
+        content="SEL, intercultural communication, and classroom ideas from the PatchUp team."
+      />
       <HeroHeader />
       <main className="flex-1 pt-24 lg:pt-28">
         <div className="mx-auto max-w-6xl px-6">
-          <h1 className="font-heading text-4xl font-semibold text-foreground">
+          <h1 className="font-heading text-4xl font-semibold tracking-tight text-balance text-foreground md:text-5xl">
             The PatchUp Blog
           </h1>
           <p className="mt-3 max-w-2xl text-lg text-muted-foreground">

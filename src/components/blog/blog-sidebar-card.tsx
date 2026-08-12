@@ -1,14 +1,7 @@
 import { Link } from "react-router-dom"
 import { Badge } from "@/components/ui/badge"
+import { formatDate } from "@/lib/format-date"
 import type { BlogPostMeta } from "@/components/blog/types"
-
-function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  })
-}
 
 export default function BlogSidebarCard({ meta }: { meta: BlogPostMeta }) {
   return (

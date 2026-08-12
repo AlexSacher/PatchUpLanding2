@@ -1,14 +1,7 @@
 import { Link } from "react-router-dom"
 import { Badge } from "@/components/ui/badge"
+import { formatDate } from "@/lib/format-date"
 import type { BlogPostMeta } from "@/components/blog/types"
-
-function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  })
-}
 
 export default function FeaturedPost({ meta }: { meta: BlogPostMeta }) {
   return (
@@ -25,9 +18,7 @@ export default function FeaturedPost({ meta }: { meta: BlogPostMeta }) {
       <div className="absolute inset-x-0 bottom-0 flex flex-col gap-3 p-6 sm:p-10">
         <div className="flex flex-wrap gap-2">
           {meta.categories.map((category) => (
-            <Badge key={category} className="bg-primary text-primary-foreground">
-              {category}
-            </Badge>
+            <Badge key={category}>{category}</Badge>
           ))}
         </div>
         <h2 className="font-heading text-2xl font-semibold text-white sm:text-4xl">
