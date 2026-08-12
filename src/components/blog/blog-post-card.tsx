@@ -37,14 +37,14 @@ export default function BlogPostCard({
     <div className={cn(isGrid ? "flex flex-1 flex-col gap-3 p-6" : "flex-1")}>
       <div className="flex flex-wrap gap-2">
         {meta.categories.map((category) => (
-          <Badge key={category} variant="secondary">
+          <Badge key={category} variant="tint">
             {category}
           </Badge>
         ))}
       </div>
       <h3
         className={cn(
-          "mt-3 font-heading font-semibold text-foreground group-hover:text-primary",
+          "mt-3 font-heading font-semibold text-foreground transition-colors duration-300 group-hover:text-primary",
           isGrid ? "text-lg" : "text-xl sm:text-2xl"
         )}
       >
