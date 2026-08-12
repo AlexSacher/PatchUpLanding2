@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'motion/react'
-import { InteractiveGridPattern } from '@/components/ui/interactive-grid-pattern'
 import { ShinyButton } from '@/components/ui/shiny-button'
 import { Highlighter } from '@/components/ui/highlighter'
 import { HeroHeader } from './header'
